@@ -1,0 +1,230 @@
+:root {
+  --primary-color: #ff3366;
+  --secondary-color: #00d2ff;
+  --bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Outfit', sans-serif;
+}
+
+body {
+  background: var(--bg-gradient);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.screen {
+  width: 90%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.hidden {
+  display: none !important;
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  text-align: center;
+}
+
+h1 {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  background: -webkit-linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.setup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.setup-form label {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+}
+
+.setup-form input {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--glass-border);
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border-radius: 10px;
+  font-size: 1.2rem;
+  text-align: center;
+  width: 150px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.setup-form input:focus {
+  border-color: var(--secondary-color);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 30px;
+  padding: 1rem 3rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+.primary-btn {
+  background: linear-gradient(45deg, var(--primary-color), #ff6b6b);
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 51, 102, 0.4);
+}
+
+.primary-btn:hover {
+  box-shadow: 0 6px 20px rgba(255, 51, 102, 0.6);
+  transform: translateY(-2px);
+}
+
+.secondary-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(5px);
+}
+
+.secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Game Screen */
+#game-screen {
+  gap: 2rem;
+}
+
+.game-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+}
+
+.turn-score-box h3 {
+  font-size: 2.5rem;
+  color: var(--secondary-color);
+}
+
+.dice-container {
+  height: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 8rem;
+  perspective: 1000px;
+}
+
+.die {
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  user-select: none;
+}
+
+.rolling {
+  animation: roll 0.5s infinite linear;
+}
+
+@keyframes roll {
+  0% { transform: rotate3d(1, 1, 1, 0deg); }
+  100% { transform: rotate3d(1, 1, 1, 360deg); }
+}
+
+.actions {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.players-grid {
+  display: flex;
+  gap: 1.5rem;
+  width: 100%;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.player-card {
+  flex: 1;
+  min-width: 150px;
+  max-width: 200px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 2px solid transparent;
+  border-radius: 15px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.player-card.active {
+  background: var(--glass-bg);
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 20px rgba(0, 210, 255, 0.3);
+  transform: scale(1.05);
+}
+
+.player-score {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-top: 1rem;
+}
+
+/* Instructions Screen */
+.instructions-content {
+  text-align: left;
+  max-width: 500px;
+}
+
+.instructions-list {
+  list-style: none;
+  margin-bottom: 2rem;
+}
+
+.instructions-list li {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  padding-left: 0.5rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.instructions-list strong {
+  color: var(--primary-color);
+}
+
